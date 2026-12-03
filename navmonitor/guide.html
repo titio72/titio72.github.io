@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavMonitor guide</title>
+<meta name="description" content="How to connect NavMonitor to your boat, read its pages, load polars and build your own pages.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="34" height="34">NavMonitor</a>
+  <nav aria-label="Main"><a href="index.html#features">Features</a><a href="guide.html" aria-current="page">Guide</a><a href="privacy.html">Privacy</a></nav>
+  <div class="themes" role="group" aria-label="Page colours"><button type="button" value="day">Day</button><button type="button" value="night">Night</button><button type="button" value="black">Black</button></div>
+</header>
+
+<div class="doc">
+<nav class="toc" aria-label="Guide contents">
+  <ol>
+    <li><a href="#connect">1. Connect to your boat</a></li>
+    <li><a href="#screens">2. Read the pages</a></li>
+    <li><a href="#wind">3. Wind settings</a></li>
+    <li><a href="#polars">4. Polars</a></li>
+    <li><a href="#pages">5. Build your own pages</a></li>
+    <li><a href="#themes">6. Day, night and black</a></li>
+    <li><a href="#sensors">7. Sensor names</a></li>
+    <li><a href="#problems">8. When something doesn't work</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+<div class="intro">
+  <h1>Guide</h1>
+  <p>New to NavMonitor? Read the first two parts. Come back to the rest when you need them.</p>
+</div>
+
+<section id="connect">
+  <h2>1. Connect to your boat</h2>
+  <div class="with-pic">
+    <div>
+      <h3>Start the app</h3>
+      <p>NavMonitor first explains what it is about to do. Tap <strong>Start</strong>, then allow location and notifications. On Android 17 or later, also allow <strong>nearby devices</strong>: NavMonitor needs it to reach your boat's network. The app needs the location permission to run, even if you never use the phone's own GPS.</p>
+      <p>NavMonitor keeps running when the screen is off. To stop it, tap <strong>Quit</strong> in the menu or in its notification.</p>
+    </div>
+    <figure><img class="phone" src="img/ph-start.webp" width="540" height="936" alt="The start message with the Not now and Start buttons"></figure>
+  </div>
+  <div class="with-pic">
+    <div>
+      <h3>Enter the address</h3>
+      <ol>
+        <li>Join the boat's WiFi network with your phone or tablet.</li>
+        <li>Find the address and port of your gateway, chart plotter or Signal K server in its manual or settings.</li>
+        <li>In NavMonitor, tap the menu button with three dots, then <strong>Settings</strong>.</li>
+        <li>Fill in <strong>Set Protocol</strong>, <strong>Set host</strong> and <strong>Set port</strong>.</li>
+        <li>Go back. Numbers should replace the dashes.</li>
+      </ol>
+    </div>
+    <figure><img class="phone" src="img/ph-settings.webp" width="540" height="726" loading="lazy" alt="Settings screen with protocol, host and port"></figure>
+  </div>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Protocol</th><th scope="col">Use it when</th><th scope="col">Host</th><th scope="col">Usual port</th></tr></thead>
+    <tbody>
+      <tr><td>TCP</td><td>Your device sends NMEA 0183 over TCP. Try this first.</td><td>The device's address</td><td>10110</td></tr>
+      <tr><td>UDP</td><td>Your device broadcasts NMEA 0183 over UDP.</td><td>Not used</td><td>10110</td></tr>
+      <tr><td>SIGNALK</td><td>You have a Signal K server.</td><td>The server's address</td><td>3000</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><strong>Signal K is still experimental.</strong> NavMonitor doesn't log in, so the server must let anyone read its data. Battery voltages don't come through Signal K yet.</p></div>
+  <h3>Use the phone's own GPS</h3>
+  <p>If your boat doesn't send its position, turn on <strong>Use internal GPS</strong> in Settings. Position, speed and course over ground then come from your phone or tablet.</p>
+</section>
+
+<section id="screens">
+  <h2>2. Read the pages</h2>
+  <p>Swipe left or right to change page. There are five to start with: Navigation, Close Haul, Polars, Meteo and Map.</p>
+  <h3>What the labels mean</h3>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Label</th><th scope="col">What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>AWS</td><td>Apparent wind: the speed, with its angle to the bow below</td></tr>
+      <tr><td>TWS</td><td>True wind: the speed, with its angle to the bow below</td></tr>
+      <tr><td>Speed</td><td>Speed through the water, with the magnetic heading below</td></tr>
+      <tr><td>SOG</td><td>Speed over ground, with the course over ground below</td></tr>
+      <tr><td>VMG</td><td>How fast you are moving straight towards the wind</td></tr>
+      <tr><td>Tack</td><td>Your heading on the other tack</td></tr>
+      <tr><td>AVG</td><td>The average over the last 30 seconds</td></tr>
+    </tbody>
+  </table></div>
+  <p>Speeds are in knots and depth is in metres. The two small arrows next to a wind angle show which side the wind is on.</p>
+  <h3>Things you can tap</h3>
+  <ul>
+    <li><strong>The wind dial:</strong> switches between automatic, upwind and full scale. An open padlock means automatic.</li>
+    <li><strong>Speed, on small screens:</strong> switches between Speed and SOG on the Navigation page.</li>
+    <li><strong>Depth, press and hold:</strong> sets the shallow water warning.</li>
+    <li><strong>The server panel, on the Meteo page:</strong> connects again.</li>
+  </ul>
+  <div class="with-pic">
+    <div>
+      <h3>Set a shallow water warning</h3>
+      <p>Press and hold the depth panel, then enter a depth in metres. At that depth or less, the number changes colour. There is no sound.</p>
+      <p>Enter 0 to turn the warning off.</p>
+    </div>
+    <figure><img class="phone" src="img/ph-depth.webp" width="540" height="398" loading="lazy" alt="The warning depth box over the Navigation page"></figure>
+  </div>
+  <h3>The map</h3>
+  <p>The map follows your boat. It starts locked so that you can swipe between pages.</p>
+  <figure class="wide"><img src="img/tab-map.webp" width="1280" height="800" loading="lazy" alt="Map page with the info box at top left and the buttons at bottom right"><figcaption>The box at top left shows depth, speed, course and position. With a destination set, it also shows distance, bearing and time to go.</figcaption></figure>
+  <ul>
+    <li><strong>Move or zoom with your fingers:</strong> tap the padlock to unlock the map first.</li>
+    <li><strong>Set a destination:</strong> unlock the map, then press and hold the place.</li>
+    <li><strong>Clear the destination:</strong> tap the cross.</li>
+    <li><strong>Return to your boat:</strong> tap the target.</li>
+    <li><strong>Change pages:</strong> lock the map again.</li>
+  </ul>
+  <div class="note"><p>The map is downloaded as you look at it, so it needs an internet connection. Areas you looked at recently may still show offline.</p></div>
+  <h3>Show charts</h3>
+  <p>Turn on <strong>Show chart</strong> in Settings to see recent wind, speed and depth behind the numbers.</p>
+</section>
+
+<section id="wind">
+  <h2>3. Wind settings</h2>
+  <p>You'll find these in Settings. Most boats work well without changing them.</p>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Wind smoothing level</td><td>Makes the wind steadier. A higher level is calmer but reacts more slowly.</td></tr>
+      <tr><td>Use SOG and COG for speed and heading</td><td>Uses GPS instead of the log and compass, and works out true wind from it. Useful when your speed sensor is fouled or missing.</td></tr>
+      <tr><td>True Wind as needle</td><td>Draws true wind as a second needle instead of a small marker.</td></tr>
+      <tr><td>Use VWR</td><td>For older instruments that send apparent wind as VWR sentences instead of MWV.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="polars">
+  <h2>4. Polars</h2>
+  <div class="with-pic">
+    <div>
+      <p>A polar table lists how fast your boat should go at each wind angle and wind speed.</p>
+      <h3>Load your polar file</h3>
+      <ol>
+        <li>Copy the file to your phone or tablet.</li>
+        <li>Go to <strong>Settings</strong> and tap <strong>Load new polar file</strong>.</li>
+        <li>Choose the file.</li>
+        <li>Check that it is the one selected under <strong>Polar file</strong>, and that <strong>Show polar diagram</strong> is on.</li>
+      </ol>
+      <p>The Polars page now shows the curve for the current wind, and your speed as a percentage of the target.</p>
+    </div>
+    <figure><img class="phone" src="img/ph-polar-settings.webp" width="540" height="562" loading="lazy" alt="Polar options in Settings"></figure>
+  </div>
+  <h3>How the file must look</h3>
+  <p>Use a plain CSV file with commas. The first line starts with <code>angle</code> and lists wind speeds in knots, lowest first. Each following line starts with a true wind angle from 0 to 180, then gives the boat speeds.</p>
+  <pre>angle,6,8,10,12,14,16,20
+52,4.96,6.0,6.6,6.93,7.12,7.23,7.33
+60,5.32,6.32,6.88,7.25,7.4,7.49,7.58
+75,5.68,6.58,7.18,7.48,7.71,7.84,7.99
+90,5.85,6.8,7.38,7.68,7.82,7.96,8.36</pre>
+  <ul>
+    <li>Angles and wind speeds must be whole numbers.</li>
+    <li>Use 0 where you don't know the speed. NavMonitor fills the gaps.</li>
+    <li>The file name must end in <code>.csv</code>.</li>
+  </ul>
+  <p><a href="sample-polar.csv" download>Download a sample file</a> to start from.</p>
+</section>
+
+<section id="pages">
+  <h2>5. Build your own pages</h2>
+  <div class="with-pic">
+    <div>
+      <h3>Choose which pages to show</h3>
+      <p>Go to <strong>Settings</strong>, then <strong>Pages</strong>.</p>
+      <ul>
+        <li><strong>Show or hide a page:</strong> tick or untick it.</li>
+        <li><strong>Change the order:</strong> drag the lines on the right.</li>
+        <li><strong>Rename a page:</strong> tap the pencil.</li>
+        <li><strong>Add a page:</strong> tap the star, name the page, then tick it in the list.</li>
+      </ul>
+    </div>
+    <figure><img class="phone" src="img/ph-pages.webp" width="540" height="1076" loading="lazy" alt="The list of pages in Settings"></figure>
+  </div>
+  <div class="with-pic">
+    <div>
+      <h3>Arrange the panels</h3>
+      <p>Swipe to the page, open the menu and tap <strong>Edit</strong>. You can edit every page except Navigation and Map.</p>
+      <ul>
+        <li><strong>Add a panel:</strong> tap an empty space.</li>
+        <li><strong>Choose what it shows:</strong> tap the panel.</li>
+        <li><strong>Move it:</strong> drag from the middle.</li>
+        <li><strong>Resize it:</strong> drag from the edge.</li>
+        <li><strong>Remove it:</strong> press and hold.</li>
+      </ul>
+      <p>The buttons at top right save, cancel and undo. In the list of panels, <strong>(G)</strong> means a dial or drawing.</p>
+      <div class="note"><p>Each page has two layouts, one upright and one sideways. Turn your device to edit the other one.</p></div>
+    </div>
+    <figure><img class="phone" src="img/ph-editor.webp" width="540" height="1170" loading="lazy" alt="The page editor with the save, cancel and undo buttons"></figure>
+  </div>
+</section>
+
+<section id="themes">
+  <h2>6. Day, night and black</h2>
+  <p>Open the menu and tap <strong>Night</strong>, <strong>Black</strong> or <strong>Day</strong> to move to the next colours. You can also choose them in Settings, under <strong>Theme</strong>.</p>
+  <figure class="wide by-theme">
+    <img class="day" src="img/tab-nav-day.webp" width="1280" height="800" loading="lazy" alt="Navigation page in day colours">
+    <img class="night" src="img/tab-nav-night.webp" width="1280" height="800" loading="lazy" alt="Navigation page in night colours">
+    <img class="black" src="img/tab-nav-black.webp" width="1280" height="800" loading="lazy" alt="Navigation page in black colours">
+    <figcaption>Use the Day, Night and Black buttons at the top of this page to compare.</figcaption>
+  </figure>
+  <p>To stop the screen turning off, turn on <strong>Prevent sleep</strong> in Settings.</p>
+</section>
+
+<section id="sensors">
+  <h2>7. Sensor names</h2>
+  <div class="with-pic">
+    <div>
+      <p>Some readings arrive with a name chosen by your device. If one of them stays empty, tell NavMonitor which name to look for.</p>
+      <ol>
+        <li>Open the menu and tap <strong>Log</strong>. The names and values are listed at the top.</li>
+        <li>In Settings, enter the name for the matching sensor.</li>
+      </ol>
+    </div>
+    <figure><img class="phone" src="img/ph-log.webp" width="540" height="644" loading="lazy" alt="Log screen with sensor names at the top and sentences below"></figure>
+  </div>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Reading</th><th scope="col">If you leave it as it is</th></tr></thead>
+    <tbody>
+      <tr><td>Heel (roll)</td><td>The name ROLL. Also turn on <strong>Show inclinometer</strong>.</td></tr>
+      <tr><td>Engine battery</td><td>The name V0</td></tr>
+      <tr><td>Service battery</td><td>The name V1</td></tr>
+      <tr><td>Air temperature</td><td>The MTA sentence. For nke instruments, enter AirTemp.</td></tr>
+      <tr><td>Water temperature</td><td>The MTW sentence</td></tr>
+      <tr><td>Pressure</td><td>The MMB sentence. For nke instruments, enter Barometer.</td></tr>
+      <tr><td>Humidity</td><td>The MHU sentence</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="problems">
+  <h2>8. When something doesn't work</h2>
+  <div class="with-pic">
+    <div>
+      <h3>I see a triangle with an exclamation mark</h3>
+      <p>NavMonitor isn't connected. Check these in order:</p>
+      <ol>
+        <li>Is your phone or tablet on the boat's WiFi?</li>
+        <li>On Android 17 or later, is <strong>Nearby devices</strong> allowed for NavMonitor in Android's app settings?</li>
+        <li>Are the protocol, host and port correct?</li>
+        <li>Has Android left the boat's WiFi because it has no internet? Choose to stay connected if it asks, or turn off mobile data.</li>
+        <li>Does your gateway limit how many devices can connect? Close other sailing apps.</li>
+      </ol>
+      <p>After each change, wait a few seconds. NavMonitor keeps trying by itself.</p>
+    </div>
+    <figure><img class="phone" src="img/ph-not-connected.webp" width="540" height="772" loading="lazy" alt="Wind page with a warning triangle and dashes instead of numbers"></figure>
+  </div>
+  <h3>Other problems</h3>
+  <details><summary>Some panels only show dashes</summary><p>That reading isn't arriving. Open the menu, tap Log, and check whether your boat sends it. For temperatures, pressure, humidity, batteries and heel, check the <a href="#sensors">sensor names</a>.</p></details>
+  <details><summary>The numbers disappear after a few seconds</summary><p>NavMonitor clears a reading that hasn't updated for 5 seconds, so you never trust an old one. To keep old values on screen, turn off <strong>Clean display on missing data</strong> in Settings.</p></details>
+  <details><summary>The Log shows data, but the pages stay empty</summary><p>Your device may send sentences with a missing or wrong checksum. Try <strong>Ignore Checksum</strong> in Settings.</p></details>
+  <details><summary>Depth looks wrong</summary><p>Your boat may send two depth sentences. Under <strong>Depth</strong> in Settings, choose DPT or DBT instead of Auto.</p></details>
+  <details><summary>The polar curve doesn't appear</summary><p>Check that <strong>Show polar diagram</strong> is on and a file is selected, and that the file <a href="#polars">looks as described</a>. The curve also needs true wind and boat speed.</p></details>
+  <details><summary>The map is empty</summary><p>The map needs an internet connection, and many boat WiFi networks don't have one.</p></details>
+  <details><summary>I can't swipe away from the map</summary><p>Lock the map with the padlock.</p></details>
+  <details><summary>The app stops when I refuse location</summary><p>Android requires it for the way NavMonitor runs. Allow location for NavMonitor in Android's app settings.</p></details>
+</section>
+</main>
+</div>
+
+<footer>
+  <p>Map data in the pictures © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and <a href="https://www.openseamap.org">OpenSeaMap</a>.</p>
+  <p>NavMonitor is an aid. Don't use it as your only source of navigation information.</p>
+</footer>
+</div>
+</body>
+</html>

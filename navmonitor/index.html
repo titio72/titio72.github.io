@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavMonitor: your boat's instruments on Android</title>
+<meta name="description" content="NavMonitor shows your boat's wind, speed, depth, heading, polars and map on an Android phone or tablet, over WiFi.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="34" height="34">NavMonitor</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="guide.html">Guide</a><a href="privacy.html">Privacy</a></nav>
+  <div class="themes" role="group" aria-label="Page colours"><button type="button" value="day">Day</button><button type="button" value="night">Night</button><button type="button" value="black">Black</button></div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="hero-text">
+    <h1>Your boat's instruments, on your phone or tablet</h1>
+    <p>NavMonitor reads your boat's data over WiFi and shows it on large, clear pages that you can arrange yourself.</p>
+    <div class="actions">
+      <a class="button" href="https://play.google.com/store/apps/details?id=com.aboni.boatinga">Get it on Google Play</a>
+      <a href="guide.html">Read the guide</a>
+    </div>
+  </div>
+  <div class="hero-pic by-theme">
+    <img class="day" src="img/tab-nav-day.webp" width="1280" height="800" alt="Navigation page with wind, depth, speed, course, heel and heading">
+    <img class="night" src="img/tab-nav-night.webp" width="1280" height="800" loading="lazy" alt="Navigation page in red night colours">
+    <img class="black" src="img/tab-nav-black.webp" width="1280" height="800" loading="lazy" alt="Navigation page in white on black">
+  </div>
+</div>
+
+<div class="facts">
+  <div><p class="label">Connects to</p><p>NMEA 0183 or Signal K, over WiFi</p></div>
+  <div><p class="label">Runs on</p><p>Phones and tablets with Android 10 or later</p></div>
+  <div><p class="label">Languages</p><p>English and Italian</p></div>
+  <div><p class="label">Account</p><p>None needed, and no ads</p></div>
+</div>
+
+<div id="features">
+<section class="row">
+  <div class="text">
+    <h2>Wind</h2>
+    <p>See apparent and true wind together on one dial. The scale opens up when you sail upwind, so small changes are easy to see.</p>
+    <p>If your instruments don't send true wind, NavMonitor works it out. You choose how much to smooth the readings.</p>
+  </div>
+  <div class="pic by-theme">
+    <img class="day" src="img/tab-wind-day.webp" width="1280" height="800" loading="lazy" alt="Wind page with the wind dial, speed, heading and the heading on the other tack">
+    <img class="night" src="img/tab-wind-night.webp" width="1280" height="800" loading="lazy" alt="Wind page in night colours">
+    <img class="black" src="img/tab-wind-black.webp" width="1280" height="800" loading="lazy" alt="Wind page in white on black">
+  </div>
+</section>
+
+<section class="row flip">
+  <div class="text">
+    <h2>Polars</h2>
+    <p>Load the polar table of your boat. NavMonitor draws it around your heading and shows your speed as a percentage of the target.</p>
+  </div>
+  <div class="pic by-theme">
+    <img class="day" src="img/tab-polars-day.webp" width="1280" height="800" loading="lazy" alt="Polars page with the polar curve around the compass and a speed percentage">
+    <img class="night" src="img/tab-polars-night.webp" width="1280" height="800" loading="lazy" alt="Polars page in night colours">
+    <img class="black" src="img/tab-polars-black.webp" width="1280" height="800" loading="lazy" alt="Polars page in white on black">
+  </div>
+</section>
+
+<section class="row">
+  <div class="text">
+    <h2>Map</h2>
+    <p>Follow your position and course on a map with sea marks. Press and hold to set a destination, and read its distance, bearing and time to go.</p>
+  </div>
+  <div class="pic"><img src="img/tab-map.webp" width="1280" height="800" loading="lazy" alt="Map page off Livorno with the boat's course and a destination"></div>
+</section>
+
+<section class="row flip">
+  <div class="text">
+    <h2>Weather and batteries</h2>
+    <p>Wind direction, air and water temperature, pressure, humidity and two battery voltages, on one page.</p>
+  </div>
+  <div class="pic"><img src="img/tab-meteo.webp" width="1280" height="800" loading="lazy" alt="Meteo page with wind, temperatures, pressure, humidity and battery voltages"></div>
+</section>
+
+<section class="row">
+  <div class="text">
+    <h2>Trends at a glance</h2>
+    <p>Turn on charts to see how wind, speed and depth have changed, right behind the numbers.</p>
+  </div>
+  <div class="pic"><img src="img/tab-charts.webp" width="1280" height="800" loading="lazy" alt="Navigation page with small charts behind the wind, depth and speed numbers"></div>
+</section>
+
+<div class="cells">
+  <div><h3>Your own pages</h3><p>Pick from about 30 panels, then move and resize them. Make as many pages as you like, and swipe between them.</p></div>
+  <div><h3>Day, night and black</h3><p>Dark numbers for sunlight, red to protect your night vision, or white on black. Try the buttons at the top of this page.</p></div>
+  <div><h3>Shallow water warning</h3><p>Set a depth. When the water gets that shallow, the depth changes colour.</p></div>
+</div>
+</div>
+
+<section class="band">
+  <h2>What you need on board</h2>
+  <ul>
+    <li><strong>A WiFi network on the boat</strong> that your phone or tablet can join.</li>
+    <li><strong>Something that sends boat data to that network:</strong> a WiFi gateway, a chart plotter that shares NMEA 0183 over WiFi, or a Signal K server.</li>
+  </ul>
+  <p>Is your boat on NMEA 2000? Use a gateway or a Signal K server that converts it. <a href="guide.html#connect">See how to connect</a>.</p>
+</section>
+
+<section class="band">
+  <h2>Please sail safely</h2>
+  <p>NavMonitor is an aid. It depends on your boat's sensors, your network and your device, and any of them can fail. Don't use it as your only source of navigation information. Its map is not an official nautical chart.</p>
+</section>
+</main>
+
+<footer>
+  <p>Map data in the pictures © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and <a href="https://www.openseamap.org">OpenSeaMap</a>.</p>
+  <p>Android and Google Play are trademarks of Google LLC.</p>
+</footer>
+</div>
+</body>
+</html>
